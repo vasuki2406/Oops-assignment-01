@@ -1,0 +1,40 @@
+public class StaticCountExample {
+    public static void main(String[] args) {
+        
+        User u1 = new User("Alice");
+        User u2 = new User("Bob");
+        User u3 = new User("Charlie");
+
+        
+        u1.displayUser();
+        u2.displayUser();
+        u3.displayUser();
+
+        
+        System.out.println("\nTotal Users created: " + User.getTotalUsers());
+    }
+}
+
+class User {
+    
+    private static int userCount = 0;
+
+   
+    private String name;
+
+    
+    public User(String name) {
+        this.name = name;
+        userCount++;
+    }
+
+    
+    public void displayUser() {
+        System.out.println("User: " + name);
+    }
+
+    
+    public static int getTotalUsers() {
+        return userCount;
+    }
+}
